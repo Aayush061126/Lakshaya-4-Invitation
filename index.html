@@ -7,410 +7,546 @@
 <title>LAKSHYA 4.0 | Royal Invitation</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-  background:#061329;
-  color:#edf4ff;
-  font-family:Georgia,serif;
-  overflow-x:hidden;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.screen{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:25px;
-  background:radial-gradient(circle,#193d68,#07172f 65%,#020916);
+body {
+    font-family: Georgia, serif;
+    background: #071426;
+    color: white;
+    overflow-x: hidden;
 }
 
-.torch{
-  font-size:90px;
-  animation:fire 1.2s infinite alternate;
-  filter:drop-shadow(0 0 25px orange);
+.page {
+    min-height: 100vh;
+    display: none;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px 18px;
+    overflow: hidden;
 }
 
-@keyframes fire{
-  to{transform:scale(1.12);filter:drop-shadow(0 0 40px gold)}
+.page.active {
+    display: flex;
+    animation: fadeIn 1s ease;
 }
 
-h1{
-  font-size:clamp(38px,10vw,58px);
-  letter-spacing:4px;
-  margin:22px 0;
-  color:#e8eef8;
-  text-shadow:0 0 22px #8cbcff;
-  animation:titleReveal 2s ease;
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-@keyframes titleReveal{
-  from{opacity:0;letter-spacing:15px}
-  to{opacity:1;letter-spacing:4px}
+/* BACKGROUND STARS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 20% 30%, #ffffff 90%, transparent),
+      radial-gradient(2px 2px at 70% 20%, #d9c17a 90%, transparent),
+      radial-gradient(1px 1px at 40% 70%, #ffffff 90%, transparent),
+      radial-gradient(2px 2px at 85% 75%, #ffffff 90%, transparent),
+      radial-gradient(1px 1px at 10% 85%, #d9c17a 90%, transparent);
+    background-size: 180px 180px;
+    animation: starsMove 15s linear infinite;
 }
 
-.subtitle{
-  letter-spacing:3px;
-  font-size:13px;
-  color:#bdcee4;
+@keyframes starsMove {
+    from { background-position: 0 0; }
+    to { background-position: 180px 180px; }
 }
 
-button{
-  padding:15px 30px;
-  margin-top:30px;
-  border:1px solid white;
-  border-radius:35px;
-  background:linear-gradient(120deg,#e5edf8,#8baaca);
-  color:#07172f;
-  font-weight:bold;
-  letter-spacing:2px;
-  cursor:pointer;
-  box-shadow:0 0 22px #789dc5;
+/* CRICKET PLAYER */
+
+.player-section {
+    width: min(390px, 92vw);
+    position: relative;
+    z-index: 2;
+    margin-bottom: 8px;
+    animation: playerReveal 1.2s ease;
 }
 
-button:active{transform:scale(.95)}
-
-.stars{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  overflow:hidden;
-  z-index:0;
+.player-section img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(255,145,35,.35));
+    border-radius: 8px;
 }
 
-.star{
-  position:absolute;
-  width:3px;
-  height:3px;
-  border-radius:50%;
-  background:#dceaff;
-  box-shadow:0 0 9px white;
-  animation:float 5s linear infinite;
+@keyframes playerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-@keyframes float{
-  from{transform:translateY(100vh);opacity:0}
-  20%{opacity:1}
-  to{transform:translateY(-20vh);opacity:0}
+/* FIRST PAGE */
+
+#opening {
+    background:
+      radial-gradient(ellipse at center, #183353 0%, #071426 75%);
 }
 
-.screen>*:not(.stars){position:relative;z-index:1}
-
-#envelopeScreen{
-  display:none;
-  min-height:100vh;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:25px;
-  text-align:center;
-  background:radial-gradient(circle,#18395f,#061329 75%);
+.small-heading {
+    color: #c8b477;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 2;
 }
 
-.envelope{
-  position:relative;
-  width:min(82vw,340px);
-  height:220px;
-  margin-top:45px;
-  background:linear-gradient(145deg,#173c67,#07172e);
-  border:2px solid #c4d4e8;
-  box-shadow:0 0 30px #547fae;
-  cursor:pointer;
-  perspective:900px;
+.main-title {
+    color: #e5c77c;
+    font-size: clamp(42px, 10vw, 68px);
+    letter-spacing: 5px;
+    text-shadow: 0 0 22px rgba(225,185,95,.35);
+    position: relative;
+    z-index: 2;
 }
 
-.envelope:before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(140deg,transparent 49%,#34577d 50%,#102b4c 100%);
-  z-index:2;
+.event-title {
+    font-size: 17px;
+    letter-spacing: 3px;
+    color: #e3e7ee;
+    line-height: 1.8;
+    margin-top: 10px;
+    position: relative;
+    z-index: 2;
 }
 
-.flap{
-  position:absolute;
-  inset:0 0 auto;
-  height:110px;
-  background:linear-gradient(145deg,#345b84,#0c2341);
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  transform-origin:top;
-  transition:transform 1.1s ease;
-  z-index:4;
+.gold-line {
+    width: 90px;
+    height: 2px;
+    background: #c9a85d;
+    margin: 18px auto;
 }
 
-.seal{
-  position:absolute;
-  z-index:5;
-  top:88px;
-  left:50%;
-  transform:translateX(-50%);
-  width:62px;
-  height:62px;
-  border-radius:50%;
-  border:2px solid #e1ebf8;
-  background:linear-gradient(140deg,#9db5d0,#193d67);
-  display:grid;
-  place-items:center;
-  font-size:27px;
-  box-shadow:0 0 18px #8baaca;
-  transition:opacity .4s;
+.tagline {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c8b477;
+    margin-bottom: 23px;
+    position: relative;
+    z-index: 2;
 }
 
-.letter{
-  position:absolute;
-  z-index:1;
-  left:7%;
-  width:86%;
-  height:175px;
-  top:20px;
-  background:#e8eef7;
-  color:#102b4a;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:20px;
-  font-weight:bold;
-  transition:transform 1.2s ease;
+.action-btn {
+    border: 1px solid #d4b76d;
+    background: linear-gradient(135deg, #c6a45d, #f1d99b);
+    color: #071426;
+    padding: 14px 32px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: .3s;
+    position: relative;
+    z-index: 2;
 }
 
-.envelope.open .flap{
-  transform:rotateX(180deg);
+.action-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 25px #c6a45d;
 }
 
-.envelope.open .seal{opacity:0}
+/* SECOND PAGE */
 
-.envelope.open .letter{
-  transform:translateY(-160px);
+#envelopeScreen {
+    background:
+      radial-gradient(ellipse at center, #173452 0%, #071426 75%);
 }
 
-.hint{
-  color:#c6d8ef;
-  margin-top:35px;
-  letter-spacing:2px;
-  font-size:12px;
+.envelope-heading {
+    color: #e4c47a;
+    font-size: clamp(38px, 9vw, 54px);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(255,180,45,.3);
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 2;
 }
 
-#invitation{
-  display:none;
-  min-height:100vh;
-  padding:35px 22px;
-  justify-content:center;
-  align-items:center;
-  background:linear-gradient(145deg,#061329,#183d67,#061329);
+.subtitle {
+    color: #d4bd83;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    position: relative;
+    z-index: 2;
 }
 
-.card{
-  width:100%;
-  max-width:430px;
-  padding:35px 22px;
-  border:2px solid #c5d5e9;
-  outline:1px solid #7898bb;
-  outline-offset:6px;
-  text-align:center;
-  background:linear-gradient(145deg,#19385b,#091a32);
-  animation:reveal 1.4s ease;
+.envelope-area {
+    width: min(330px, 90vw);
+    height: 220px;
+    position: relative;
+    perspective: 1000px;
+    cursor: pointer;
+    z-index: 2;
 }
 
-@keyframes reveal{
-  from{opacity:0;transform:translateY(60px) scale(.85)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+.envelope {
+    width: 100%;
+    height: 170px;
+    position: absolute;
+    bottom: 0;
+    background: #d7c18b;
+    border-radius: 5px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.45);
 }
 
-.card h2{
-  font-size:34px;
-  margin:20px 0;
-  letter-spacing:2px;
+.envelope:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, transparent 49%, #b89c60 50%);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 5px;
+    z-index: 3;
 }
 
-.card h3{
-  color:#c7d9ef;
-  margin-bottom:22px;
-  font-size:18px;
+.envelope:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(35deg, #e9d9ad 50%, transparent 51%);
+    clip-path: polygon(0 0, 50% 58%, 0 100%);
+    z-index: 4;
+    border-radius: 5px;
 }
 
-.card p{
-  line-height:1.8;
-  margin:13px 0;
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 110px;
+    background: #ead8a9;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
 }
 
-.silver{
-  color:#c9dcf4;
-  font-size:22px;
-  margin:20px 0;
+.seal {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: #9f7738;
+    border: 2px solid #f0d38c;
+    border-radius: 50%;
+    left: 50%;
+    top: 105px;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 0 15px rgba(255,195,75,.5);
+    color: #fff0b2;
 }
 
-.date{
-  font-weight:bold;
-  font-size:19px;
+.letter {
+    position: absolute;
+    left: 5%;
+    width: 90%;
+    height: 155px;
+    bottom: 15px;
+    background: #fff8e8;
+    border-radius: 4px;
+    z-index: 2;
+    transition: transform 1s ease;
 }
 
-.small{
-  font-size:12px;
-  color:#b9cee7;
-  letter-spacing:2px;
+.envelope-area.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
 }
 
+.envelope-area.open .letter {
+    transform: translateY(-115px);
+}
+
+.envelope-area.open .seal {
+    opacity: 0;
+}
+
+.tap-hint {
+    color: #d6c28e;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 32px;
+    animation: pulse 1.5s infinite;
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes pulse {
+    50% { opacity: .45; }
+}
+
+/* INVITATION PAGE */
+
+#invitation {
+    background:
+      radial-gradient(ellipse at center, #183653 0%, #071426 78%);
+}
+
+.invite-card {
+    width: min(470px, 94vw);
+    padding: 35px 22px;
+    border: 1px solid #bda46a;
+    outline: 1px solid rgba(189,164,106,.3);
+    outline-offset: 7px;
+    background: rgba(10,27,47,.88);
+    box-shadow: 0 0 35px rgba(0,0,0,.4);
+    position: relative;
+    z-index: 2;
+    animation: cardReveal 1.2s ease;
+}
+
+@keyframes cardReveal {
+    from { opacity: 0; transform: translateY(35px) scale(.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card-top {
+    color: #d6bd7c;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 22px;
+}
+
+.card-title {
+    font-size: clamp(35px, 9vw, 52px);
+    color: #e4c47a;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.card-subtitle {
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: #f1f1f1;
+    line-height: 1.6;
+}
+
+.audience {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #d5c18d;
+    margin-top: 25px;
+}
+
+.message {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #e3e7ee;
+    margin: 25px 0;
+}
+
+.detail {
+    color: #e5cc8c;
+    font-size: 14px;
+    line-height: 2;
+    margin: 12px 0;
+}
+
+.detail strong {
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.bottom-tagline {
+    color: #d8bd7a;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.replay-btn {
+    margin-top: 28px;
+    padding: 11px 24px;
+    border: 1px solid #c9ad6c;
+    background: transparent;
+    color: #e8d5a2;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.replay-btn:hover {
+    background: #c9ad6c;
+    color: #071426;
+}
+
+@media(max-width:400px) {
+    .invite-card {
+        padding: 28px 16px;
+    }
+
+    .message {
+        font-size: 14px;
+    }
+
+    .player-section {
+        width: 95vw;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="stars" id="stars"></div>
+<!-- FIRST PAGE -->
 
-<section class="screen" id="opening">
+<section id="opening" class="page active">
+    <div class="stars"></div>
 
-<div class="torch">🔥</div>
+    <p class="small-heading">THE SPIRIT OF SPORTS</p>
 
-<p class="subtitle">THE SPIRIT OF SPORTS</p>
+    <div class="player-section">
+        <img src="cricket.player.gif.gif"
+             alt="Cricket batsman hitting the ball">
+    </div>
 
-<h1>LAKSHYA 4.0</h1>
+    <h1 class="main-title">LAKSHYA 4.0</h1>
 
-<p class="subtitle">ANNUAL SPORTS MEET 2026–27</p>
+    <div class="gold-line"></div>
 
-<p style="margin-top:25px">
-A Special Invitation Awaits You...
-</p>
+    <p class="event-title">
+        ANNUAL SPORTS MEET<br>2026–27
+    </p>
 
-<button onclick="showEnvelope()">
-VIEW INVITATION
-</button>
+    <p class="tagline">
+        FUEL PASSION. IGNITE PERFORMANCE.
+    </p>
 
+    <button class="action-btn" onclick="showEnvelope()">
+        VIEW INVITATION
+    </button>
 </section>
 
-<section id="envelopeScreen">
 
-<p class="subtitle">A ROYAL INVITATION FOR YOU</p>
+<!-- SECOND PAGE: ENVELOPE -->
 
-<div class="envelope" id="envelope" onclick="openEnvelope()">
+<section id="envelopeScreen" class="page">
+    <div class="stars"></div>
 
-<div class="letter">LAKSHYA 4.0</div>
+    <h1 class="envelope-heading">LAKSHYA 4.0</h1>
 
-<div class="flap"></div>
+    <p class="subtitle">A ROYAL INVITATION FOR YOU</p>
 
-<div class="seal">🏆</div>
+    <div class="envelope-area" id="envelope" onclick="openEnvelope()">
+        <div class="letter"></div>
+        <div class="envelope"></div>
+        <div class="flap"></div>
+        <div class="seal">✦</div>
+    </div>
 
-</div>
-
-<p class="hint" id="hint">
-TAP THE ENVELOPE TO OPEN
-</p>
-
+    <p class="tap-hint">TAP THE ENVELOPE TO OPEN</p>
 </section>
 
-<section id="invitation">
 
-<div class="card">
+<!-- THIRD PAGE: INVITATION -->
 
-<div class="silver">✦ ✧ 🏆 ✧ ✦</div>
+<section id="invitation" class="page">
+    <div class="stars"></div>
 
-<p>You Are Cordially Invited To</p>
+    <div class="invite-card">
 
-<h2>LAKSHYA 4.0</h2>
+        <p class="card-top">YOU ARE CORDIALLY INVITED</p>
 
-<h3>ANNUAL SPORTS MEET 2026–27</h3>
+        <h1 class="card-title">LAKSHYA 4.0</h1>
 
-<div class="silver">❖ ❖ ❖</div>
+        <h3 class="card-subtitle">
+            ANNUAL SPORTS MEET<br>2026–27
+        </h3>
 
-<p><b>ALL STUDENTS, FACULTY & GUESTS</b></p>
+        <div class="gold-line"></div>
 
-<p>
-Your Presence Will Make This Celebration More Special.
-</p>
+        <p class="audience">
+            ALL STUDENTS, FACULTY &amp; GUESTS
+        </p>
 
-<p>
-Join Us to Celebrate the Spirit of Sportsmanship, Unity and Excellence!
-</p>
+        <p class="message">
+            Your Presence Will Make This Celebration More Special.
+            Join Us to Celebrate the Spirit of Sportsmanship,
+            Unity and Excellence!
+        </p>
 
-<div class="silver">──────── ✦ ────────</div>
+        <div class="detail">
+            <strong>DATE</strong><br>
+            29th – 30th December 2026
+        </div>
 
-<p class="date">29th – 30th December 2026</p>
+        <div class="detail">
+            <strong>VENUE</strong><br>
+            Tilka Manjhi Agriculture College<br>
+            Godda, Jharkhand
+        </div>
 
-<p>
-Tilka Manjhi Agriculture College<br>
-Godda, Jharkhand
-</p>
+        <p class="bottom-tagline">
+            FUEL PASSION.<br>
+            IGNITE PERFORMANCE.
+        </p>
 
-<div class="silver">✦ ✧ ✦</div>
+        <button class="replay-btn" onclick="replay()">
+            REPLAY INVITATION
+        </button>
 
-<p><b>BE A PART OF LAKSHYA 4.0</b></p>
-
-<p class="small">
-FUEL PASSION. IGNITE PERFORMANCE.
-</p>
-
-<button onclick="replay()">
-REPLAY INVITATION
-</button>
-
-</div>
+    </div>
 </section>
+
 
 <script>
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
 
-const stars=document.getElementById("stars");
-
-for(let i=0;i<35;i++){
-
-let s=document.createElement("div");
-
-s.className="star";
-
-s.style.left=Math.random()*100+"%";
-
-s.style.animationDelay=Math.random()*5+"s";
-
-s.style.animationDuration=(3+Math.random()*5)+"s";
-
-stars.appendChild(s);
-
+    document.getElementById(pageId).classList.add("active");
 }
 
-function showEnvelope(){
-
-document.getElementById("opening").style.display="none";
-
-document.getElementById("envelopeScreen").style.display="flex";
-
+function showEnvelope() {
+    showPage("envelopeScreen");
 }
 
-function openEnvelope(){
+let envelopeOpened = false;
 
-let e=document.getElementById("envelope");
+function openEnvelope() {
+    if (envelopeOpened) return;
 
-if(e.classList.contains("open"))return;
+    envelopeOpened = true;
 
-e.classList.add("open");
+    document.getElementById("envelope").classList.add("open");
 
-document.getElementById("hint").textContent=
-"YOUR INVITATION IS OPENING...";
-
-setTimeout(()=>{
-
-document.getElementById("envelopeScreen").style.display="none";
-
-document.getElementById("invitation").style.display="flex";
-
-},1800);
-
+    setTimeout(() => {
+        showPage("invitation");
+    }, 1500);
 }
 
-function replay(){
-
-document.getElementById("invitation").style.display="none";
-
-document.getElementById("envelopeScreen").style.display="none";
-
-document.getElementById("opening").style.display="flex";
-
-document.getElementById("envelope").classList.remove("open");
-
-document.getElementById("hint").textContent=
-"TAP THE ENVELOPE TO OPEN";
-
+function replay() {
+    envelopeOpened = false;
+    document.getElementById("envelope").classList.remove("open");
+    showPage("opening");
 }
-
 </script>
 
 </body>
