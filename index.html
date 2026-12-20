@@ -4,16 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LAKSHYA 4.0 Invitation</title>
+<title>LAKSHYA 4.0 | Royal Invitation</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{margin:0;padding:0;box-sizing:border-box}
 
 body{
   background:#061329;
-  color:#eaf2ff;
+  color:#edf4ff;
   font-family:Georgia,serif;
-  min-height:100vh;
   overflow-x:hidden;
 }
 
@@ -30,12 +29,12 @@ body{
 
 .torch{
   font-size:90px;
-  animation:fire 1.3s infinite alternate;
-  filter:drop-shadow(0 0 22px orange);
+  animation:fire 1.2s infinite alternate;
+  filter:drop-shadow(0 0 25px orange);
 }
 
 @keyframes fire{
-  to{transform:scale(1.12);filter:drop-shadow(0 0 38px gold)}
+  to{transform:scale(1.12);filter:drop-shadow(0 0 40px gold)}
 }
 
 h1{
@@ -44,6 +43,12 @@ h1{
   margin:22px 0;
   color:#e8eef8;
   text-shadow:0 0 22px #8cbcff;
+  animation:titleReveal 2s ease;
+}
+
+@keyframes titleReveal{
+  from{opacity:0;letter-spacing:15px}
+  to{opacity:1;letter-spacing:4px}
 }
 
 .subtitle{
@@ -62,6 +67,7 @@ button{
   font-weight:bold;
   letter-spacing:2px;
   cursor:pointer;
+  box-shadow:0 0 22px #789dc5;
 }
 
 button:active{transform:scale(.95)}
@@ -80,7 +86,7 @@ button:active{transform:scale(.95)}
   height:3px;
   border-radius:50%;
   background:#dceaff;
-  box-shadow:0 0 9px #fff;
+  box-shadow:0 0 9px white;
   animation:float 5s linear infinite;
 }
 
@@ -132,7 +138,6 @@ button:active{transform:scale(.95)}
   transform-origin:top;
   transition:transform 1.1s ease;
   z-index:4;
-  border-top:2px solid #d8e5f5;
 }
 
 .seal{
@@ -153,12 +158,6 @@ button:active{transform:scale(.95)}
   transition:opacity .4s;
 }
 
-.envelope.open .flap{
-  transform:rotateX(180deg);
-}
-
-.envelope.open .seal{opacity:0}
-
 .letter{
   position:absolute;
   z-index:1;
@@ -171,10 +170,16 @@ button:active{transform:scale(.95)}
   display:flex;
   justify-content:center;
   align-items:center;
-  font-size:18px;
+  font-size:20px;
   font-weight:bold;
   transition:transform 1.2s ease;
 }
+
+.envelope.open .flap{
+  transform:rotateX(180deg);
+}
+
+.envelope.open .seal{opacity:0}
 
 .envelope.open .letter{
   transform:translateY(-160px);
@@ -247,9 +252,6 @@ button:active{transform:scale(.95)}
   letter-spacing:2px;
 }
 
-@media(max-width:380px){
-  .card{padding:28px 16px}
-}
 </style>
 </head>
 
@@ -258,92 +260,157 @@ button:active{transform:scale(.95)}
 <div class="stars" id="stars"></div>
 
 <section class="screen" id="opening">
-  <div class="torch">🔥</div>
-  <p class="subtitle">THE SPIRIT OF SPORTS</p>
-  <h1>LAKSHYA 4.0</h1>
-  <p class="subtitle">ANNUAL SPORTS MEET 2026–27</p>
-  <p style="margin-top:25px">A Special Invitation Awaits You...</p>
-  <button onclick="showEnvelope()">VIEW INVITATION</button>
+
+<div class="torch">🔥</div>
+
+<p class="subtitle">THE SPIRIT OF SPORTS</p>
+
+<h1>LAKSHYA 4.0</h1>
+
+<p class="subtitle">ANNUAL SPORTS MEET 2026–27</p>
+
+<p style="margin-top:25px">
+A Special Invitation Awaits You...
+</p>
+
+<button onclick="showEnvelope()">
+VIEW INVITATION
+</button>
+
 </section>
 
 <section id="envelopeScreen">
-  <p class="subtitle">A ROYAL INVITATION FOR YOU</p>
 
-  <div class="envelope" id="envelope" onclick="openEnvelope()">
-    <div class="letter">LAKSHYA 4.0</div>
-    <div class="flap"></div>
-    <div class="seal">🏆</div>
-  </div>
+<p class="subtitle">A ROYAL INVITATION FOR YOU</p>
 
-  <p class="hint" id="hint">TAP THE ENVELOPE TO OPEN</p>
+<div class="envelope" id="envelope" onclick="openEnvelope()">
+
+<div class="letter">LAKSHYA 4.0</div>
+
+<div class="flap"></div>
+
+<div class="seal">🏆</div>
+
+</div>
+
+<p class="hint" id="hint">
+TAP THE ENVELOPE TO OPEN
+</p>
+
 </section>
 
 <section id="invitation">
-  <div class="card">
-    <div class="silver">✦ ✧ 🏆 ✧ ✦</div>
-    <p>You Are Cordially Invited To</p>
-    <h2>LAKSHYA 4.0</h2>
-    <h3>ANNUAL SPORTS MEET 2026–27</h3>
-    <div class="silver">❖ ❖ ❖</div>
 
-    <p><b>ALL STUDENTS, FACULTY & GUESTS</b></p>
+<div class="card">
 
-    <p>Your Presence Will Make This Celebration More Special.</p>
+<div class="silver">✦ ✧ 🏆 ✧ ✦</div>
 
-    <p>Join Us to Celebrate the Spirit of Sportsmanship, Unity and Excellence!</p>
+<p>You Are Cordially Invited To</p>
 
-    <div class="silver">──────── ✦ ────────</div>
+<h2>LAKSHYA 4.0</h2>
 
-    <p class="date">29th – 30th December 2026</p>
+<h3>ANNUAL SPORTS MEET 2026–27</h3>
 
-    <p>Tilka Manjhi Agriculture College<br>Godda, Jharkhand</p>
+<div class="silver">❖ ❖ ❖</div>
 
-    <div class="silver">✦ ✧ ✦</div>
+<p><b>ALL STUDENTS, FACULTY & GUESTS</b></p>
 
-    <p><b>BE A PART OF LAKSHYA 4.0</b></p>
-    <p class="small">FUEL PASSION. IGNITE PERFORMANCE.</p>
+<p>
+Your Presence Will Make This Celebration More Special.
+</p>
 
-    <button onclick="replay()">REPLAY INVITATION</button>
-  </div>
+<p>
+Join Us to Celebrate the Spirit of Sportsmanship, Unity and Excellence!
+</p>
+
+<div class="silver">──────── ✦ ────────</div>
+
+<p class="date">29th – 30th December 2026</p>
+
+<p>
+Tilka Manjhi Agriculture College<br>
+Godda, Jharkhand
+</p>
+
+<div class="silver">✦ ✧ ✦</div>
+
+<p><b>BE A PART OF LAKSHYA 4.0</b></p>
+
+<p class="small">
+FUEL PASSION. IGNITE PERFORMANCE.
+</p>
+
+<button onclick="replay()">
+REPLAY INVITATION
+</button>
+
+</div>
 </section>
 
 <script>
+
 const stars=document.getElementById("stars");
 
 for(let i=0;i<35;i++){
-  let s=document.createElement("div");
-  s.className="star";
-  s.style.left=Math.random()*100+"%";
-  s.style.animationDelay=Math.random()*5+"s";
-  s.style.animationDuration=(3+Math.random()*5)+"s";
-  stars.appendChild(s);
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"%";
+
+s.style.animationDelay=Math.random()*5+"s";
+
+s.style.animationDuration=(3+Math.random()*5)+"s";
+
+stars.appendChild(s);
+
 }
 
 function showEnvelope(){
-  document.getElementById("opening").style.display="none";
-  document.getElementById("envelopeScreen").style.display="flex";
+
+document.getElementById("opening").style.display="none";
+
+document.getElementById("envelopeScreen").style.display="flex";
+
 }
 
 function openEnvelope(){
-  let e=document.getElementById("envelope");
-  if(e.classList.contains("open"))return;
 
-  e.classList.add("open");
-  document.getElementById("hint").textContent="YOUR INVITATION IS OPENING...";
+let e=document.getElementById("envelope");
 
-  setTimeout(()=>{
-    document.getElementById("envelopeScreen").style.display="none";
-    document.getElementById("invitation").style.display="flex";
-  },1800);
+if(e.classList.contains("open"))return;
+
+e.classList.add("open");
+
+document.getElementById("hint").textContent=
+"YOUR INVITATION IS OPENING...";
+
+setTimeout(()=>{
+
+document.getElementById("envelopeScreen").style.display="none";
+
+document.getElementById("invitation").style.display="flex";
+
+},1800);
+
 }
 
 function replay(){
-  document.getElementById("invitation").style.display="none";
-  document.getElementById("envelopeScreen").style.display="none";
-  document.getElementById("opening").style.display="flex";
-  document.getElementById("envelope").classList.remove("open");
-  document.getElementById("hint").textContent="TAP THE ENVELOPE TO OPEN";
+
+document.getElementById("invitation").style.display="none";
+
+document.getElementById("envelopeScreen").style.display="none";
+
+document.getElementById("opening").style.display="flex";
+
+document.getElementById("envelope").classList.remove("open");
+
+document.getElementById("hint").textContent=
+"TAP THE ENVELOPE TO OPEN";
+
 }
+
 </script>
 
 </body>
