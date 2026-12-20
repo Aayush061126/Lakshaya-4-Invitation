@@ -175,6 +175,39 @@ body {
     z-index: 2;
 }
 
+/* LETTER - TEXT VISIBLE ON TOP */
+
+.letter {
+    position: absolute;
+    left: 5%;
+    width: 90%;
+    height: 155px;
+    bottom: 15px;
+    background: #fff8e8;
+    border-radius: 4px;
+    z-index: 6;
+    transition: transform 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.invitation-text {
+    position: relative;
+    z-index: 7;
+    display: block;
+    color: #9b702c;
+    font-family: Georgia, serif;
+    font-size: clamp(20px, 6vw, 25px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-align: center;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* ENVELOPE BODY */
+
 .envelope {
     width: 100%;
     height: 170px;
@@ -183,6 +216,7 @@ body {
     background: #d7c18b;
     border-radius: 5px;
     box-shadow: 0 12px 35px rgba(0,0,0,.45);
+    z-index: 3;
 }
 
 .envelope:before {
@@ -191,7 +225,7 @@ body {
     inset: 0;
     background: #b89c60;
     clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
-    z-index: 3;
+    z-index: 4;
     border-radius: 5px;
 }
 
@@ -213,7 +247,7 @@ body {
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     transform-origin: top;
     transition: transform 1s ease;
-    z-index: 5;
+    z-index: 8;
 }
 
 .seal {
@@ -226,35 +260,12 @@ body {
     left: 50%;
     top: 105px;
     transform: translateX(-50%);
-    z-index: 6;
+    z-index: 9;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
     color: #fff0b2;
-}
-
-.letter {
-    position: absolute;
-    left: 5%;
-    width: 90%;
-    height: 155px;
-    bottom: 15px;
-    background: #fff8e8;
-    border-radius: 4px;
-    z-index: 2;
-    transition: transform 1s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.invitation-text {
-    color: #a47b35;
-    font-size: clamp(20px, 6vw, 25px);
-    font-weight: bold;
-    letter-spacing: 5px;
-    text-shadow: 0 1px 1px rgba(255,255,255,.8);
 }
 
 .envelope-area.open .flap {
@@ -387,17 +398,9 @@ body {
 }
 
 @media(max-width:400px) {
-    .invite-card {
-        padding: 28px 16px;
-    }
-
-    .message {
-        font-size: 14px;
-    }
-
-    .torch-image {
-        height: 245px;
-    }
+    .invite-card { padding: 28px 16px; }
+    .message { font-size: 14px; }
+    .torch-image { height: 245px; }
 }
 </style>
 </head>
@@ -411,11 +414,9 @@ body {
 
     <p class="small-heading">THE SPIRIT OF SPORTS</p>
 
-    <img
-        class="torch-image"
-        src="torch.png.png"
-        alt="Premium Golden LAKSHYA Torch"
-    >
+    <img class="torch-image"
+         src="torch.png.png"
+         alt="Premium Golden LAKSHYA Torch">
 
     <h1 class="main-title">LAKSHYA 4.0</h1>
 
@@ -445,12 +446,15 @@ body {
     <p class="subtitle">A ROYAL INVITATION FOR YOU</p>
 
     <div class="envelope-area" id="envelope" onclick="openEnvelope()">
+
         <div class="letter">
             <span class="invitation-text">INVITATION</span>
         </div>
+
         <div class="envelope"></div>
         <div class="flap"></div>
         <div class="seal">✦</div>
+
     </div>
 
     <p class="tap-hint">TAP THE ENVELOPE TO OPEN</p>
